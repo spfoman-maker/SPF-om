@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صندوق الحماية الاجتماعية — حاسبة المنافع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8102e;--red-dark:#9b0a21;--red-light:#e8344a;--green:#006633;--green-light:#1a8a4a;--gold:#b8942a;--gold-light:#d4ae44;--white:#ffffff;--cream:#fdf9f2;--cream2:#f5f0e4;--ink:#1a1209;--ink2:#3d2e1a;--muted:#7a6a52;--border:#ddd5c0;--shadow:rgba(26,18,9,0.12);}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+.site-header{background:linear-gradient(135deg,var(--red-dark) 0%,var(--red) 50%,#e01535 100%);position:sticky;top:0;z-index:100;box-shadow:0 4px 24px rgba(0,0,0,.25);}
+.header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;gap:20px;}
+.logo-block{display:flex;align-items:center;gap:16px;}
+.logo-emblem{width:52px;height:52px;flex-shrink:0;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;}
+.logo-text{color:#fff;}
+.logo-text .nar{font-size:16px;font-weight:900;line-height:1.2;}
+.logo-text .nen{font-size:9px;font-weight:400;opacity:.7;letter-spacing:1px;text-transform:uppercase;}
+.logo-text .ntag{font-size:11px;font-weight:600;color:rgba(255,255,255,.9);background:rgba(255,255,255,.15);padding:2px 8px;border-radius:10px;margin-top:3px;display:inline-block;font-family:'Tajawal',sans-serif;}
+.header-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+.nav-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;padding:7px 14px;border-radius:20px;font-family:'Cairo',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;}
+.nav-btn:hover,.nav-btn.active{background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.5);}
+.hero{background:linear-gradient(160deg,var(--red-dark) 0%,var(--red) 40%,#8b1520 100%);padding:56px 24px 76px;position:relative;overflow:hidden;text-align:center;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(255,255,255,.06) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(184,148,42,.15) 0%,transparent 40%);}
+.hero::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:56px;background:var(--cream);clip-path:ellipse(55% 100% at 50% 100%);}
+.hero-c{position:relative;z-index:1;max-width:700px;margin:0 auto;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.9);padding:5px 16px;border-radius:20px;font-size:11px;font-family:'Tajawal',sans-serif;font-weight:600;letter-spacing:1px;margin-bottom:18px;}
+.hero h1{font-size:clamp(26px,5vw,44px);font-weight:900;color:#fff;line-height:1.15;margin-bottom:10px;}
+.hero h1 span{color:var(--gold-light);}
+.hero-sub{font-family:'Tajawal',sans-serif;font-size:14px;color:rgba(255,255,255,.8);margin-bottom:28px;line-height:1.7;}
+.hero-cards{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative;z-index:1;}
+.hc{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);padding:12px 18px;border-radius:10px;color:#fff;text-align:center;cursor:pointer;transition:all .22s;min-width:110px;}
+.hc:hover{background:rgba(255,255,255,.22);transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.2);}
+.hc .hi{font-size:24px;margin-bottom:5px;}.hc .hl{font-size:11px;font-weight:700;font-family:'Tajawal',sans-serif;}
+.main{max-width:880px;margin:0 auto;padding:36px 18px 72px;}
+.calc-section{display:none;}.calc-section.active{display:block;animation:fadeUp .4s ease both;}
+.sec-header{display:flex;align-items:center;gap:14px;margin-bottom:24px;padding-bottom:14px;border-bottom:2px solid var(--border);}
+.sec-icon{width:48px;height:48px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.si-red{background:linear-gradient(135deg,var(--red-dark),var(--red));}
+.si-green{background:linear-gradient(135deg,var(--green),var(--green-light));}
+.si-gold{background:linear-gradient(135deg,#8a5e10,var(--gold));}
+.si-blue{background:linear-gradient(135deg,#1a3a5c,#2d6494);}
+.sec-title{flex:1;}.sec-title h2{font-size:19px;font-weight:900;color:var(--ink);}
+.sec-title p{font-size:11px;color:var(--muted);font-family:'Tajawal',sans-serif;margin-top:2px;}
+.sec-law{font-size:10px;font-weight:700;background:var(--ink);color:#fff;padding:3px 10px;border-radius:10px;font-family:'Tajawal',sans-serif;}
+.card{background:#fff;border:1px solid var(--border);border-radius:13px;padding:24px;margin-bottom:16px;box-shadow:0 2px 14px var(--shadow);}
+.card-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.card-title::before{content:'';display:block;width:3px;height:15px;background:var(--red);border-radius:2px;}
+.ct-g::before{background:var(--green);}.ct-gold::before{background:var(--gold);}.ct-blue::before{background:#2d6494;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+@media(max-width:580px){.g2,.g3{grid-template-columns:1fr;}}
+.field{}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:5px;}
+.field label span{font-size:10px;font-weight:400;color:var(--muted);margin-right:4px;}
+.iw{position:relative;}
+.iw input,.iw select{width:100%;padding:10px 38px 10px 12px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;color:var(--ink);background:var(--cream2);border:2px solid var(--border);border-radius:7px;outline:none;transition:all .2s;direction:ltr;text-align:right;appearance:none;}
+.iw select{direction:rtl;text-align:right;}
+.iw input:focus,.iw select:focus{border-color:var(--red);background:#fff;box-shadow:0 0 0 3px rgba(200,16,46,.1);}
+.iu{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:700;color:var(--gold);pointer-events:none;}
+.stepper{display:flex;align-items:center;background:var(--cream2);border:2px solid var(--border);border-radius:7px;overflow:hidden;transition:all .2s;}
+.stepper:focus-within{border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.1);}
+.stepper button{width:42px;height:42px;background:none;border:none;font-size:20px;color:var(--ink2);cursor:pointer;transition:background .15s;flex-shrink:0;}
+.stepper button:hover{background:rgba(200,16,46,.08);color:var(--red);}
+.stepper input{flex:1;text-align:center;border:none;background:none;font-family:'Cairo',sans-serif;font-size:20px;font-weight:900;color:var(--ink);outline:none;padding:0;}
+.tw{border:1px dashed var(--border);border-radius:9px;overflow:hidden;margin-top:14px;}
+.th{display:flex;align-items:center;justify-content:space-between;padding:10px 15px;cursor:pointer;background:rgba(26,18,9,.02);transition:background .15s;}
+.th:hover{background:rgba(200,16,46,.04);}
+.th span{font-size:12px;font-weight:700;color:var(--ink2);display:flex;align-items:center;gap:7px;}
+.ta{font-size:11px;color:var(--gold);transition:transform .25s;}.ta.open{transform:rotate(180deg);}
+.tb{display:none;padding:16px;}.tb.open{display:block;}
+.calc-btn{width:100%;padding:14px;margin-top:18px;background:linear-gradient(135deg,var(--red-dark),var(--red));color:#fff;border:none;border-radius:9px;font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 4px 14px rgba(200,16,46,.3);}
+.calc-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(200,16,46,.4);}
+.g-btn{background:linear-gradient(135deg,var(--green),var(--green-light));box-shadow:0 4px 14px rgba(0,102,51,.3);}
+.g-btn:hover{box-shadow:0 8px 22px rgba(0,102,51,.4);}
+.gold-btn{background:linear-gradient(135deg,#8a5e10,var(--gold));box-shadow:0 4px 14px rgba(184,148,42,.3);}
+.b-btn{background:linear-gradient(135deg,#1a3a5c,#2d6494);box-shadow:0 4px 14px rgba(26,58,92,.3);}
+.result-box{display:none;animation:fadeUp .4s ease both;}.result-box.show{display:block;}
+.rh{border-radius:11px 11px 0 0;padding:16px 20px;}
+.rh-red{background:linear-gradient(135deg,var(--red-dark),var(--red));}
+.rh-green{background:linear-gradient(135deg,var(--green),var(--green-light));}
+.rh-gold{background:linear-gradient(135deg,#8a5e10,var(--gold));}
+.rh-blue{background:linear-gradient(135deg,#1a3a5c,#2d6494);}
+.rh .rl{font-size:10px;color:rgba(255,255,255,.6);letter-spacing:2px;text-transform:uppercase;font-family:'Tajawal',sans-serif;}
+.rh .rs{font-size:12px;color:rgba(255,255,255,.9);margin-top:2px;font-family:'Tajawal',sans-serif;}
+.rb{background:#fff;border:1px solid var(--border);border-top:none;border-radius:0 0 11px 11px;box-shadow:0 8px 26px var(--shadow);}
+.rrow{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid rgba(221,213,192,.4);transition:background .15s;}
+.rrow:last-child{border-bottom:none;}.rrow:hover{background:rgba(200,16,46,.02);}
+.rlbl{font-size:12px;color:var(--muted);font-family:'Tajawal',sans-serif;display:flex;align-items:center;gap:7px;}
+.ri{width:22px;height:22px;background:var(--cream2);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+.rval{font-size:15px;font-weight:700;color:var(--ink);direction:ltr;}
+.rval .ru{font-size:10px;font-weight:600;color:var(--muted);margin-right:3px;}
+.rrow.hl{background:linear-gradient(90deg,rgba(26,18,9,.02),rgba(184,148,42,.05));}
+.rrow.hl .rval{font-size:18px;color:var(--green);}
+.rrow.grand{border-radius:0 0 10px 10px;}
+.grand-red{background:var(--red);}.grand-green{background:var(--green);}.grand-gold{background:var(--gold);}.grand-blue{background:#1a3a5c;}
+.rrow.grand .rlbl{color:rgba(255,255,255,.8);font-size:13px;font-weight:600;}
+.rrow.grand .ri{background:rgba(255,255,255,.15);}
+.rrow.grand .rval{font-size:22px;color:var(--gold-light);}
+.rrow.grand-green .rval,.rrow.grand-gold .rval,.rrow.grand-blue .rval{color:#fff;}
+.notice{margin:7px 20px;padding:7px 12px;border-radius:6px;font-size:11px;font-family:'Tajawal',sans-serif;display:none;align-items:center;gap:5px;}
+.notice.show{display:flex;}
+.n-warn{background:rgba(184,148,42,.1);border:1px solid rgba(184,148,42,.3);color:#7a5a10;}
+.n-info{background:rgba(0,102,51,.08);border:1px solid rgba(0,102,51,.2);color:var(--green);}
+.n-err{background:rgba(200,16,46,.08);border:1px solid rgba(200,16,46,.2);color:var(--red);}
+.elig-badge{margin-top:10px;padding:10px 14px;border-radius:7px;font-size:12px;font-weight:700;font-family:'Tajawal',sans-serif;display:flex;align-items:center;gap:7px;}
+.eb-yes{background:rgba(0,102,51,.1);border:1.5px solid rgba(0,102,51,.3);color:var(--green);}
+.eb-no{background:rgba(200,16,46,.08);border:1.5px solid rgba(200,16,46,.2);color:var(--red);}
+.eb-partial{background:rgba(184,148,42,.1);border:1.5px solid rgba(184,148,42,.3);color:var(--gold);}
+.bl{display:flex;flex-direction:column;gap:9px;}
+.bi{background:var(--cream2);border:1px solid var(--border);border-radius:8px;padding:13px;}
+.bi-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;}
+.b-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:11px;background:var(--ink);color:#fff;}
+.b-rem{background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px;padding:2px 5px;border-radius:4px;transition:all .15s;}
+.b-rem:hover{color:var(--red);background:rgba(200,16,46,.08);}
+.bflds{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+@media(max-width:460px){.bflds{grid-template-columns:1fr;}}
+.bfl label{display:block;font-size:10px;font-weight:600;color:var(--muted);margin-bottom:3px;text-transform:uppercase;letter-spacing:.7px;}
+.bfl input,.bfl select{width:100%;padding:7px 9px;font-family:'Cairo',sans-serif;font-size:12px;font-weight:600;color:var(--ink);background:#fff;border:1.5px solid var(--border);border-radius:5px;outline:none;transition:border-color .2s;}
+.bfl input:focus,.bfl select:focus{border-color:var(--red);}
+.bst{margin-top:7px;padding:5px 9px;border-radius:5px;font-size:11px;font-family:'Tajawal',sans-serif;display:flex;align-items:center;gap:5px;}
+.bst-ok{background:rgba(0,102,51,.08);color:var(--green);border:1px solid rgba(0,102,51,.2);}
+.bst-bad{background:rgba(200,16,46,.07);color:var(--red);border:1px solid rgba(200,16,46,.18);}
+.bst-wait{background:rgba(184,148,42,.08);color:var(--gold);border:1px solid rgba(184,148,42,.25);}
+.add-btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;}
+.add-btn{display:flex;align-items:center;gap:5px;padding:6px 11px;background:none;border:1.5px solid var(--border);border-radius:6px;font-family:'Cairo',sans-serif;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;transition:all .15s;}
+.add-btn:hover{border-color:var(--red);color:var(--ink);background:rgba(200,16,46,.04);}
+.add-btn .plus{font-size:13px;color:var(--red);}
+.fbox{background:rgba(26,18,9,.03);border:1px dashed var(--border);border-radius:9px;padding:14px 18px;margin-bottom:16px;}
+.fbox .ft{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:9px;}
+.fstep{display:flex;gap:8px;font-size:11px;color:var(--muted);font-family:'Tajawal',sans-serif;margin-bottom:4px;align-items:flex-start;}
+.fstep .fn{width:16px;height:16px;background:var(--red);color:#fff;border-radius:50%;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.reset-btn{display:flex;align-items:center;justify-content:center;gap:5px;margin:10px auto 0;background:none;border:1px solid var(--border);border-radius:5px;padding:7px 16px;font-family:'Cairo',sans-serif;font-size:11px;color:var(--muted);cursor:pointer;transition:all .15s;}
+.reset-btn:hover{border-color:var(--red);color:var(--red);}
+.pct-row{margin-top:6px;display:flex;align-items:center;gap:6px;}
+.pct-badge{background:var(--ink);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:11px;}
+.pct-lbl{font-size:10px;color:var(--muted);font-family:'Tajawal',sans-serif;}
+.live-card{margin-top:16px;background:linear-gradient(135deg,rgba(26,58,92,.04),rgba(26,58,92,.08));border:1px solid rgba(26,58,92,.15);border-radius:9px;padding:16px 18px;}
+.live-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;}
+.lg-item .lg-lbl{font-size:9px;color:var(--muted);font-family:'Tajawal',sans-serif;text-transform:uppercase;letter-spacing:.7px;}
+.lg-item .lg-val{font-size:20px;font-weight:900;direction:ltr;}
+.lg-item .lg-unit{font-size:9px;color:var(--muted);}
+.site-footer{background:var(--ink);color:rgba(255,255,255,.7);text-align:center;padding:26px 20px;font-size:12px;font-family:'Tajawal',sans-serif;line-height:2;}
+.site-footer a{color:var(--gold-light);text-decoration:none;}.site-footer .fw{color:#fff;font-weight:700;}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.3)}50%{box-shadow:0 0 0 8px rgba(200,16,46,0)}}
+.pulsing{animation:pulse 1.5s ease 3;}
+@media(max-width:580px){.header-inner{padding:10px 12px;}.logo-text .nar{font-size:13px;}.header-nav{display:none;}.hero{padding:36px 14px 66px;}.main{padding:24px 12px 54px;}.card{padding:16px;}.rrow{padding:10px 14px;}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-block">
+      <div class="logo-emblem">🛡️</div>
+      <div class="logo-text">
+        <div class="nar">صندوق الحماية الاجتماعية</div>
+        <div class="nen">Social Protection Fund — Sultanate of Oman</div>
+        <div class="ntag">سَنَد الفرد والكل</div>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <a class="nav-btn active" onclick="showSec('pension',this)">معاش التقاعد</a>
+      <a class="nav-btn" onclick="showSec('elderly',this)">كبار السن</a>
+      <a class="nav-btn" onclick="showSec('death',this)">معاش الوفاة</a>
+      <a class="nav-btn" onclick="showSec('family',this)">دعم الأسرة</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-c">
+    <div class="hero-badge">⚖️ المرسوم السلطاني 52/2023 • اللائحة ر/7/2023</div>
+    <h1>حاسبة <span>المنافع الاجتماعية</span></h1>
+    <p class="hero-sub">احسب منافعك بدقة وفق قانون الحماية الاجتماعية لسلطنة عُمان<br>معاش التقاعد • كبار السن • الوفاة • دعم دخل الأسرة</p>
+    <div class="hero-cards">
+      <div class="hc" onclick="showSec('pension',null)"><div class="hi">🏛️</div><div class="hl">معاش التقاعد</div></div>
+      <div class="hc" onclick="showSec('elderly',null)"><div class="hi">👴</div><div class="hl">كبار السن</div></div>
+      <div class="hc" onclick="showSec('death',null)"><div class="hi">🕊️</div><div class="hl">معاش الوفاة</div></div>
+      <div class="hc" onclick="showSec('family',null)"><div class="hi">👨‍👩‍👧</div><div class="hl">دعم الأسرة</div></div>
+    </div>
+  </div>
+</section>
+
+<main class="main">
+
+<!-- ── PENSION ── -->
+<section class="calc-section active" id="sec-pension">
+  <div class="sec-header">
+    <div class="sec-icon si-red">🏛️</div>
+    <div class="sec-title"><h2>حاسبة معاش التقاعد</h2><p>الضمان الأول (تأمين كبار السن) + الضمان الثاني (الادخار) — المادة 73</p></div>
+    <div class="sec-law">م.73</div>
+  </div>
+  <div class="fbox">
+    <div class="ft">معادلة الاحتساب</div>
+    <div class="fstep"><div class="fn">١</div><div>معاش الضمان الأول = 2% × متوسط الراتب × سنوات الخدمة</div></div>
+    <div class="fstep"><div class="fn">٢</div><div>الحد الأدنى 115 ر.ع • سقف أجر الاشتراك 3,000 ر.ع</div></div>
+    <div class="fstep"><div class="fn">٣</div><div>التقاعد المبكر بخصم 5% للسنوات الخمس الأولى، 1% للباقي</div></div>
+    <div class="fstep"><div class="fn">٤</div><div>الضمان الثاني = اشتراكات الادخار (9% من صاحب العمل) + عوائدها</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">بيانات الوظيفة والراتب</div>
+    <div class="g2">
+      <div class="field"><label>متوسط الراتب الشهري <span>(ر.ع)</span></label><div class="iw"><input type="number" id="p_sal" placeholder="0.000" min="0" step="0.001" inputmode="decimal" oninput="pElig()"/><span class="iu">ر.ع</span></div></div>
+      <div class="field"><label>سنوات الخدمة الفعلية</label><div class="iw"><input type="number" id="p_yrs" placeholder="0" min="0" max="45" step="0.5" oninput="pElig()"/><span class="iu">سنة</span></div></div>
+      <div class="field"><label>العمر الحالي <span>(سنة)</span></label><div class="iw"><input type="number" id="p_age" placeholder="0" min="18" max="80" oninput="pElig()"/><span class="iu">سنة</span></div></div>
+      <div class="field"><label>نوع التقاعد</label><div class="iw"><select id="p_type" onchange="pElig()"><option value="normal">تقاعد عادي (سن 60)</option><option value="early">تقاعد مبكر مع خصم</option><option value="early_nc">تقاعد مبكر بلا خصم (30 سنة)</option><option value="disability">عجز / إصابة عمل (75%)</option></select></div></div>
+    </div>
+    <div id="p_elig_box"></div>
+    <div class="tw"><div class="th" onclick="togSec('p_sav_b')"><span>💰 الضمان الثاني — الادخار (اختياري)</span><span class="ta" id="ta_p_sav_b">▼</span></div>
+    <div class="tb" id="p_sav_b"><div class="g2">
+      <div class="field"><label>رصيد الادخار المتراكم <span>(ر.ع)</span></label><div class="iw"><input type="number" id="p_sav" placeholder="0.000" min="0" step="0.001"/><span class="iu">ر.ع</span></div></div>
+      <div class="field"><label>عائد الاستثمار المتوقع <span>(%)</span></label><div class="iw"><input type="number" id="p_ret" placeholder="5" min="0" max="20" step="0.1" value="5"/><span class="iu">%</span></div></div>
+    </div></div></div>
+    <button class="calc-btn" onclick="calcPension()">⚖️ احسب معاش التقاعد</button>
+  </div>
+  <div class="result-box" id="p_res">
+    <div class="rh rh-red"><div class="rl">نتائج معاش التقاعد</div><div class="rs" id="p_rs">—</div></div>
+    <div class="rb">
+      <div class="rrow"><div class="rlbl"><div class="ri">💵</div>متوسط الراتب</div><div class="rval"><span class="ru">ر.ع</span><span id="p_r_sal">—</span></div></div>
+      <div class="rrow"><div class="rlbl"><div class="ri">📅</div>سنوات الخدمة</div><div class="rval"><span id="p_r_yrs">—</span> <span style="font-size:10px;color:var(--muted)">سنة</span></div></div>
+      <div class="rrow"><div class="rlbl"><div class="ri">📊</div>نسبة الاستحقاق</div><div class="rval"><span id="p_r_pct">—</span></div></div>
+      <div class="rrow" id="p_cut_row" style="display:none"><div class="rlbl"><div class="ri">✂️</div>خصم التقاعد المبكر</div><div class="rval" style="color:var(--red)"><span id="p_r_cut">—</span></div></div>
+      <div class="rrow hl"><div class="rlbl"><div class="ri">🏛️</div>معاش الضمان الأول (شهري)</div><div class="rval"><span class="ru">ر.ع</span><span id="p_r_pen">—</span></div></div>
+      <div class="rrow" id="p_sav2_row" style="display:none"><div class="rlbl"><div class="ri">💰</div>رصيد الادخار مع العوائد</div><div class="rval"><span class="ru">ر.ع</span><span id="p_r_sav2">—</span></div></div>
+      <div id="p_nmin" class="notice n-warn"><span>⚠️</span><span>تم تطبيق الحد الأدنى (115 ر.ع) — المادة 74</span></div>
+      <div id="p_nmax" class="notice n-warn"><span>⚠️</span><span>الراتب يتجاوز سقف الاشتراك (3,000 ر.ع) — تم الاحتساب بالسقف</span></div>
+      <div class="rrow grand grand-red"><div class="rlbl"><div class="ri">🎯</div>إجمالي معاش التقاعد الشهري</div><div class="rval"><span class="ru" style="color:rgba(255,255,255,.4)">ر.ع</span><span id="p_r_tot">—</span></div></div>
+    </div>
+    <button class="reset-btn" onclick="rstSec('p_res','pension')">↺ إعادة الحساب</button>
+  </div>
+</section>
+
+<!-- ── ELDERLY ── -->
+<section class="calc-section" id="sec-elderly">
+  <div class="sec-header">
+    <div class="sec-icon si-green">👴</div>
+    <div class="sec-title"><h2>حاسبة منفعة كبار السن</h2><p>115 ر.ع شهرياً — مع شريحة الخفض التدريجي (أبريل 2026)</p></div>
+    <div class="sec-law">م.29</div>
+  </div>
+  <div class="fbox">
+    <div class="ft">قواعد الاستحقاق</div>
+    <div class="fstep"><div class="fn">١</div><div>عُماني/ة • عمر ≥ 60 سنة • إقامة مشروعة متواصلة في سلطنة عُمان</div></div>
+    <div class="fstep"><div class="fn">٢</div><div>المنفعة ثابتة 115 ر.ع شهرياً — يجوز الجمع مع معاش التقاعد</div></div>
+    <div class="fstep"><div class="fn">٣</div><div>دخل ≤ 1020 ر.ع → كاملة | 1020–1250 → خفض تدريجي | ≥ 1250 → لا استحقاق</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title ct-g">بيانات المستفيد</div>
+    <div class="g2">
+      <div class="field"><label>العمر <span>(سنة)</span></label><div class="iw"><input type="number" id="e_age" placeholder="0" min="0" max="120" oninput="calcE()"/><span class="iu">سنة</span></div></div>
+      <div class="field"><label>الجنسية</label><div class="iw"><select id="e_nat" onchange="calcE()"><option value="omani">عُماني/ة</option><option value="other">غير عُماني/ة</option></select></div></div>
+      <div class="field"><label>الدخل الشهري الحالي <span>(ر.ع)</span></label><div class="iw"><input type="number" id="e_inc" placeholder="0.000" min="0" step="0.001" inputmode="decimal" oninput="calcE()"/><span class="iu">ر.ع</span></div></div>
+      <div class="field"><label>الإقامة في سلطنة عُمان</label><div class="iw"><select id="e_res" onchange="calcE()"><option value="yes">نعم — إقامة مشروعة</option><option value="no">لا</option></select></div></div>
+    </div>
+  </div>
+  <div class="result-box show" id="e_res_box">
+    <div class="rh rh-green"><div class="rl">نتيجة الأهلية</div><div class="rs" id="e_rs">أدخل البيانات أعلاه</div></div>
+    <div class="rb">
+      <div class="rrow"><div class="rlbl"><div class="ri">🎂</div>العمر</div><div class="rval"><span id="e_r_age">—</span> <span style="font-size:10px;color:var(--muted)">سنة</span></div></div>
+      <div class="rrow"><div class="rlbl"><div class="ri">💵</div>الدخل الشهري</div><div class="rval"><span class="ru">ر.ع</span><span id="e_r_inc">—</span></div></div>
+      <div class="rrow"><div class="rlbl"><div class="ri">📋</div>شريحة الدخل</div><div class="rval" style="font-size:12px;"><span id="e_r_band">—</span></div></div>
+      <div id="e_notice" class="notice n-info show"><span>ℹ️</span><span>أدخل البيانات للتحقق من الأهلية</span></div>
+      <div class="rrow hl"><div class="rlbl"><div class="ri">💚</div>المنفعة المستحقة شهرياً</div><div class="rval"><span class="ru">ر.ع</span><span id="e_r_ben">—</span></div></div>
+      <div class="rrow grand grand-green"><div class="rlbl"><div class="ri">✅</div>الحكم النهائي</div><div class="rval" style="font-size:13px;color:#fff;"><span id="e_r_verdict">—</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DEATH ── -->
+<section class="calc-section" id="sec-death">
+  <div class="sec-header">
+    <div class="sec-icon si-gold">🕊️</div>
+    <div class="sec-title"><h2>حاسبة معاش الوفاة</h2><p>توزيع المعاش على المستحقين مع التحقق من الأهلية التلقائي</p></div>
+    <div class="sec-law">م.111-114</div>
+  </div>
+  <div class="fbox">
+    <div class="ft">آلية الاحتساب</div>
+    <div class="fstep"><div class="fn">١</div><div>نسبة الاستحقاق: مستحق واحد 60% | اثنان 80% | ثلاثة فأكثر 100%</div></div>
+    <div class="fstep"><div class="fn">٢</div><div>الحد الأدنى لنصيب الفرد: الأقل بين 230 ر.ع أو المعاش قبل التوزيع</div></div>
+    <div class="fstep"><div class="fn">٣</div><div>أول 6 أشهر: يُصرف 100% بصرف النظر عن عدد المستحقين</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title ct-gold">بيانات المعاش</div>
+    <div class="g2">
+      <div class="field"><label>المعاش الأساسي للمتوفى <span>(ر.ع)</span></label><div class="iw"><input type="number" id="d_pen" placeholder="0.000" min="0" step="0.001" inputmode="decimal"/><span class="iu">ر.ع</span></div></div>
+      <div class="field"><label>عدد المستحقين <span>(إجمالي)</span></label>
+        <div class="stepper"><button type="button" onclick="chD(-1)">−</button><input type="number" id="d_cnt" value="1" min="1" max="20" readonly/><button type="button" onclick="chD(1)">+</button></div>
+        <div class="pct-row"><span class="pct-badge" id="d_pct_b">60٪</span><span class="pct-lbl" id="d_pct_l">مستحق واحد</span></div>
+      </div>
+    </div>
+    <div class="tw"><div class="th" onclick="togSec('d_bl')"><span>👥 تفاصيل المستحقين (للتحقق من الأهلية تلقائياً)</span><span class="ta" id="ta_d_bl">▼</span></div>
+    <div class="tb" id="d_bl">
+      <div class="bl" id="d_benef_list"></div>
+      <div class="add-btns">
+        <button class="add-btn" onclick="addB('widow')"><span class="plus">+</span>أرملة/زوج</button>
+        <button class="add-btn" onclick="addB('son')"><span class="plus">+</span>ابن</button>
+        <button class="add-btn" onclick="addB('daughter')"><span class="plus">+</span>بنت</button>
+        <button class="add-btn" onclick="addB('disabled')"><span class="plus">+</span>معاق/ة</button>
+        <button class="add-btn" onclick="addB('parent')"><span class="plus">+</span>والد/والدة</button>
+      </div>
+      <div id="d_elig_sum" style="display:none;margin-top:9px;padding:8px 11px;background:rgba(26,18,9,.04);border-radius:6px;font-size:11px;font-family:'Tajawal',sans-serif;align-items:center;gap:6px;">
+        <span>المؤهَّلون:</span><span style="font-weight:900;font-size:16px;color:var(--ink)" id="d_elig_n">0</span>
+      </div>
+    </div></div>
+    <button class="calc-btn gold-btn" onclick="calcDeath()">🕊️ احسب معاش الوفاة</button>
+  </div>
+  <div class="result-box" id="d_res">
+    <div class="rh rh-gold"><div class="rl">نتائج معاش الوفاة</div><div class="rs" id="d_rs">—</div></div>
+    <div class="rb">
+      <div id="d_tbl_sec" style="display:none;padding:12px 18px;border-bottom:1px solid rgba(221,213,192,.4);">
+        <div style="font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">تفاصيل المستحقين</div>
+        <table style="width:100%;border-collapse:collapse;font-size:11px;"><thead><tr style="background:rgba(26,18,9,.04);"><th style="text-align:right;padding:5px 8px;color:var(--muted);">الفئة</th><th style="text-align:right;padding:5px 8px;color:var(--muted);">السبب</th><th style="text-align:right;padding:5px 8px;color:var(--muted);">الأهلية</th></tr></thead><tbody id="d_tbl_body"></tbody></table>
+      </div>
+      <div class="rrow"><div class="rlbl"><div class="ri">💵</div>المعاش الأساسي</div><div class="rval"><span class="ru">ر.ع</span><span id="d_r_base">—</span></div></div>
+      <div class="rrow"><div class="rlbl"><div class="ri">👥</div>عدد المستحقين المؤهَّلين</div><div class="rval"><span id="d_r_cnt">—</span></div></div>
+      <div class="rrow"><div class="rlbl"><div class="ri">📊</div>نسبة الاستحقاق</div><div class="rval"><span id="d_r_pct">—</span></div></div>
+      <div class="rrow"><div class="rlbl"><div class="ri">🧮</div>الإجمالي المبدئي</div><div class="rval"><span class="ru">ر.ع</span><span id="d_r_prel">—</span></div></div>
+      <div class="rrow"><div class="rlbl"><div class="ri">👤</div>نصيب الفرد (قبل الحد الأدنى)</div><div class="rval"><span class="ru">ر.ع</span><span id="d_r_sb">—</span></div></div>
+      <div id="d_nmin" class="notice n-warn"><span>⚠️</span><span>نصيب الفرد أقل من 230 ر.ع — تم الرفع تلقائياً (المادة 113)</span></div>
+      <div class="rrow hl"><div class="rlbl"><div class="ri">✅</div>نصيب الفرد (بعد التعديل)</div><div class="rval"><span class="ru">ر.ع</span><span id="d_r_sa">—</span></div></div>
+      <div class="rrow grand grand-gold"><div class="rlbl"><div class="ri">💰</div>إجمالي المبلغ النهائي للأسرة</div><div class="rval" style="color:#fff"><span id="d_r_grand">—</span></div></div>
+    </div>
+    <button class="reset-btn" onclick="rstSec('d_res','death')">↺ إعادة الحساب</button>
+  </div>
+</section>
+
+<!-- ── FAMILY ── -->
+<section class="calc-section" id="sec-family">
+  <div class="sec-header">
+    <div class="sec-icon si-blue">👨‍👩‍👧</div>
+    <div class="sec-title"><h2>حاسبة منفعة دعم دخل الأسرة</h2><p>القيمة المستهدفة = 115 × √(عدد الأفراد) — المادة 42</p></div>
+    <div class="sec-law">م.42</div>
+  </div>
+  <div class="fbox">
+    <div class="ft">معادلة الاحتساب</div>
+    <div class="fstep"><div class="fn">١</div><div>القيمة المستهدفة = 115 × √(عدد الأفراد) ← مثال: 4 أفراد → 115×2 = 230 ر.ع</div></div>
+    <div class="fstep"><div class="fn">٢</div><div>المنفعة الشهرية = القيمة المستهدفة − إجمالي دخل الأسرة الفعلي</div></div>
+    <div class="fstep"><div class="fn">٣</div><div>الحد الأدنى: 15 ر.ع (فرد واحد) • 25 ر.ع (اثنان فأكثر) — إذا كانت المنفعة أقل</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title ct-blue">بيانات الأسرة</div>
+    <div class="g2">
+      <div class="field"><label>عدد أفراد الأسرة</label>
+        <div class="stepper"><button type="button" onclick="chF(-1)">−</button><input type="number" id="f_cnt" value="1" min="1" max="20" readonly/><button type="button" onclick="chF(1)">+</button></div>
+      </div>
+      <div class="field"><label>إجمالي دخل الأسرة الشهري <span>(ر.ع)</span></label><div class="iw"><input type="number" id="f_inc" placeholder="0.000" min="0" step="0.001" inputmode="decimal" oninput="calcF()"/><span class="iu">ر.ع</span></div></div>
+      <div class="field"><label>هل يوجد عُماني في الأسرة؟</label><div class="iw"><select id="f_omani" onchange="calcF()"><option value="yes">نعم</option><option value="no">لا</option></select></div></div>
+      <div class="field"><label>الإقامة في سلطنة عُمان</label><div class="iw"><select id="f_res" onchange="calcF()"><option value="yes">نعم</option><option value="no">لا</option></select></div></div>
+    </div>
+    <div class="live-card" id="f_live" style="display:none;">
+      <div class="live-grid">
+        <div class="lg-item"><div class="lg-lbl">القيمة المستهدفة</div><div class="lg-val" style="color:#1a3a5c" id="f_target">—</div><div class="lg-unit">ر.ع</div></div>
+        <div class="lg-item"><div class="lg-lbl">دخل الأسرة</div><div class="lg-val" style="color:var(--ink)" id="f_inc_s">—</div><div class="lg-unit">ر.ع</div></div>
+        <div class="lg-item"><div class="lg-lbl">المنفعة الشهرية</div><div class="lg-val" id="f_ben_s">—</div><div class="lg-unit">ر.ع</div></div>
+      </div>
+      <div id="f_nmin" class="notice n-warn" style="margin:9px 0 0"><span>⚠️</span><span>تم تطبيق الحد الأدنى (15/25 ر.ع)</span></div>
+      <div id="f_nzero" class="notice n-err" style="margin:9px 0 0"><span>❌</span><span>الدخل يساوي أو يتجاوز القيمة المستهدفة — لا استحقاق</span></div>
+      <div id="f_noman" class="notice n-err" style="margin:9px 0 0"><span>❌</span><span>يُشترط وجود عُماني في الأسرة على الأقل</span></div>
+      <div id="f_nres" class="notice n-err" style="margin:9px 0 0"><span>❌</span><span>يُشترط الإقامة المشروعة المتواصلة في سلطنة عُمان</span></div>
+    </div>
+    <div style="margin-top:16px;overflow-x:auto;">
+      <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">جدول القيم المستهدفة</div>
+      <table style="width:100%;border-collapse:collapse;font-size:11px;font-family:'Tajawal',sans-serif;">
+        <thead><tr style="background:linear-gradient(135deg,#1a3a5c,#2d6494);color:#fff;"><th style="padding:6px 9px;text-align:right;">أفراد</th><th style="padding:6px 9px;text-align:right;">القيمة المستهدفة (ر.ع)</th><th style="padding:6px 9px;text-align:right;">الحد الأدنى (ر.ع)</th></tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:5px 9px">1</td><td style="padding:5px 9px">115.000</td><td style="padding:5px 9px">15.000</td></tr>
+          <tr style="border-bottom:1px solid var(--border);background:var(--cream2)"><td style="padding:5px 9px">2</td><td style="padding:5px 9px">162.635</td><td style="padding:5px 9px">25.000</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:5px 9px">3</td><td style="padding:5px 9px">199.186</td><td style="padding:5px 9px">25.000</td></tr>
+          <tr style="border-bottom:1px solid var(--border);background:var(--cream2)"><td style="padding:5px 9px">4</td><td style="padding:5px 9px">230.000</td><td style="padding:5px 9px">25.000</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:5px 9px">6</td><td style="padding:5px 9px">281.690</td><td style="padding:5px 9px">25.000</td></tr>
+          <tr style="border-bottom:1px solid var(--border);background:var(--cream2)"><td style="padding:5px 9px">9</td><td style="padding:5px 9px">345.000</td><td style="padding:5px 9px">25.000</td></tr>
+          <tr><td style="padding:5px 9px">12</td><td style="padding:5px 9px">398.372</td><td style="padding:5px 9px">25.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div style="font-size:22px;margin-bottom:6px;">🛡️</div>
+  <div class="fw">صندوق الحماية الاجتماعية — سلطنة عُمان</div>
+  <div>هذه الحاسبة للاسترشاد فقط • <span class="fw">المرسوم السلطاني 52/2023</span> ولائحته التنفيذية ر/7/2023 وتعديلاتها</div>
+  <div>للاستفسار الرسمي: <a href="https://www.spf.gov.om" target="_blank">www.spf.gov.om</a></div>
+  <div style="margin-top:6px;font-size:10px;opacity:.4;">© 2025 صندوق الحماية الاجتماعية. جميع الحقوق محفوظة.</div>
+</footer>
+
+<script>
+const fmt=(n,d=3)=>(+n).toLocaleString('ar-OM',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtN=n=>(+n).toLocaleString('ar-OM',{minimumFractionDigits:0,maximumFractionDigits:1});
+
+function showSec(id,el){
+  document.querySelectorAll('.calc-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  if(el)el.classList.add('active');
+  document.querySelector('.main').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function togSec(bid){
+  const b=document.getElementById(bid);
+  const a=document.getElementById('ta_'+bid);
+  const o=b.classList.toggle('open');
+  if(a)a.classList.toggle('open',o);
+}
+function rstSec(rid){
+  document.getElementById(rid).classList.remove('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── PENSION ──
+function pElig(){
+  const age=parseInt(document.getElementById('p_age').value)||0;
+  const yrs=parseFloat(document.getElementById('p_yrs').value)||0;
+  const type=document.getElementById('p_type').value;
+  const box=document.getElementById('p_elig_box');
+  if(!age&&!yrs){box.innerHTML='';return;}
+  let msg='',cls='';
+  if(type==='normal'){
+    if(age>=60){msg='✅ مؤهَّل للتقاعد العادي (بلغ سن الـ60)';cls='eb-yes';}
+    else{msg=`⏳ متبقٍّ ${60-age} سنة للتقاعد العادي`;cls='eb-partial';}
+  }else if(type==='early'){
+    if(yrs>=20&&age>=55){msg='✅ مؤهَّل للتقاعد المبكر (20 سنة خدمة + عمر 55)';cls='eb-yes';}
+    else{const m=[];if(yrs<20)m.push(`${20-yrs} سنة خدمة إضافية`);if(age<55)m.push(`${55-age} سنة للعمر`);msg=`❌ ينقص: ${m.join(' و')}`;cls='eb-no';}
+  }else if(type==='early_nc'){
+    if(yrs>=30){msg='✅ مؤهَّل للتقاعد المبكر بدون خصم (30 سنة خدمة)';cls='eb-yes';}
+    else{msg=`⏳ ينقص ${30-yrs} سنة للتقاعد بدون خصم`;cls='eb-partial';}
+  }else if(type==='disability'){msg='✅ ينطبق معاش العجز (75% من متوسط الأجر)';cls='eb-yes';}
+  box.innerHTML=`<div class="elig-badge ${cls}">${msg}</div>`;
+}
+function calcPension(){
+  const sal=parseFloat(document.getElementById('p_sal').value);
+  const yrs=parseFloat(document.getElementById('p_yrs').value);
+  const type=document.getElementById('p_type').value;
+  const sav=parseFloat(document.getElementById('p_sav').value)||0;
+  const ret=parseFloat(document.getElementById('p_ret').value)||5;
+  if(isNaN(sal)||sal<=0||isNaN(yrs)||yrs<=0){
+    const i=document.getElementById(isNaN(sal)||sal<=0?'p_sal':'p_yrs');
+    i.style.borderColor='var(--red)';i.focus();setTimeout(()=>i.style.borderColor='',1500);return;
+  }
+  const eSal=Math.min(sal,3000);
+  let pct=0,cutPct=0,base=0;
+  if(type==='normal'||type==='early_nc'){pct=yrs*0.02;base=eSal*pct;}
+  else if(type==='early'){
+    pct=yrs*0.02;
+    const age=parseInt(document.getElementById('p_age').value)||60;
+    const earlyYrs=Math.max(0,Math.min(5,60-age));
+    const extraYrs=Math.max(0,(60-age)-5);
+    cutPct=earlyYrs*5+extraYrs*1;
+    base=eSal*pct*(1-cutPct/100);
+  }else if(type==='disability'){pct=0.75;base=eSal*0.75;}
+  const minApp=base<115,maxApp=sal>3000;
+  const pension=Math.max(base,115);
+  const savFinal=sav>0?sav*(1+ret/100):0;
+  document.getElementById('p_r_sal').textContent=fmt(sal);
+  document.getElementById('p_r_yrs').textContent=fmtN(yrs);
+  document.getElementById('p_r_pct').textContent=(pct*100).toFixed(1)+'٪';
+  if(cutPct>0){document.getElementById('p_cut_row').style.display='flex';document.getElementById('p_r_cut').textContent='-'+cutPct+'٪';}
+  document.getElementById('p_r_pen').textContent=fmt(pension);
+  document.getElementById('p_nmin').classList.toggle('show',minApp);
+  document.getElementById('p_nmax').classList.toggle('show',maxApp);
+  if(sav>0){document.getElementById('p_sav2_row').style.display='flex';document.getElementById('p_r_sav2').textContent=fmt(savFinal);}
+  document.getElementById('p_r_tot').textContent=fmt(pension);
+  document.getElementById('p_rs').textContent=`معاش ${fmt(pension)} ر.ع شهرياً • ${fmtN(yrs)} سنة خدمة`;
+  const r=document.getElementById('p_res');r.classList.add('show','pulsing');setTimeout(()=>r.classList.remove('pulsing'),4500);r.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── ELDERLY ──
+function calcE(){
+  const age=parseInt(document.getElementById('e_age').value)||0;
+  const nat=document.getElementById('e_nat').value;
+  const inc=parseFloat(document.getElementById('e_inc').value)||0;
+  const res=document.getElementById('e_res').value;
+  document.getElementById('e_r_age').textContent=age||'—';
+  document.getElementById('e_r_inc').textContent=inc>0?fmt(inc):'—';
+  let verdict='',benefit=0,band='',nc='n-info',nm='';
+  if(!age){verdict='أدخل العمر';nm='أدخل البيانات للتحقق من الأهلية';band='—';}
+  else if(nat!=='omani'){verdict='❌ مخصصة للعُمانيين فقط';nm='المنفعة للمواطنين العُمانيين حصراً';nc='n-err';band='—';}
+  else if(res==='no'){verdict='❌ يُشترط الإقامة في سلطنة عُمان';nm='يُشترط الإقامة المشروعة المتواصلة';nc='n-err';band='—';}
+  else if(age<60){verdict=`❌ لم يبلغ سن الـ60 — متبقٍّ ${60-age} سنة`;nm='السن المطلوب 60 عاماً فأكثر';nc='n-err';band='أقل من 60 سنة';}
+  else if(inc<=1020){benefit=115;band='≤ 1020 ر.ع ← كاملة';verdict='✅ مؤهَّل — يُصرف 115 ر.ع كاملاً';nm='ضمن الشريحة الأولى';}
+  else if(inc<1250){const r=(1250-inc)/230;benefit=Math.max(0,Math.round(115*r*1000)/1000);band='1020–1250 ر.ع ← خفض تدريجي';verdict=`⚠️ مؤهَّل جزئياً — ${fmt(benefit)} ر.ع`;nc='n-warn';nm='شريحة الخفض التدريجي (تعديلات أبريل 2026)';}
+  else{band='≥ 1250 ر.ع ← لا استحقاق';verdict='❌ دخلك يتجاوز 1250 ر.ع — لا استحقاق';nc='n-err';nm='يتجاوز الحد الأقصى المسموح';}
+  document.getElementById('e_r_band').textContent=band;
+  document.getElementById('e_r_ben').textContent=benefit>0?fmt(benefit):'0.000';
+  document.getElementById('e_r_verdict').textContent=verdict;
+  document.getElementById('e_rs').textContent=verdict||'—';
+  const no=document.getElementById('e_notice');
+  no.className=`notice ${nc} show`;
+  no.innerHTML=`<span>${nc==='n-err'?'❌':nc==='n-warn'?'⚠️':'ℹ️'}</span><span>${nm}</span>`;
+}
+
+// ── DEATH ──
+let benefs=[],bidC=0;
+const BT={widow:{l:'أرملة/زوج',i:'👫'},son:{l:'ابن',i:'👦'},daughter:{l:'بنت',i:'👧'},disabled:{l:'معاق/ة',i:'♿'},parent:{l:'والد/والدة',i:'👴'}};
+function chD(d){const i=document.getElementById('d_cnt');let v=parseInt(i.value)+d;if(v<1)v=1;if(v>20)v=20;i.value=v;updDPct();}
+function updDPct(){const n=parseInt(document.getElementById('d_cnt').value);document.getElementById('d_pct_b').textContent=n===1?'60٪':n===2?'80٪':'100٪';document.getElementById('d_pct_l').textContent=n===1?'مستحق واحد':n===2?'مستحقان':'ثلاثة فأكثر';}
+function addB(t){benefs.push({id:++bidC,type:t,name:'',age:'',married:false,student:false,disabled:false});renderB();}
+function remB(id){benefs=benefs.filter(b=>b.id!==id);renderB();}
+function updB(id,f,v){const b=benefs.find(b=>b.id===id);if(!b)return;if(f==='age')b.age=v===''?'':parseInt(v);else b[f]=v;renderB();}
+function chkB(b){
+  if(b.type==='disabled')return{ok:true,r:'معاق/ة — لا حد عمري'};
+  if(b.type==='parent')return{ok:true,r:'والد/والدة — راجع الصندوق للتحقق'};
+  if(b.type==='widow'){if(b.married)return{ok:false,r:'تزوّج/ت مجدداً'};return{ok:true,r:'غير متزوج/ة'};}
+  const age=parseInt(b.age);
+  if(b.type==='son'){
+    if(b.disabled)return{ok:true,r:'معاق — لا حد عمري'};
+    if(isNaN(age))return{ok:null,r:'أدخل العمر'};
+    if(age<22)return{ok:true,r:`عمره ${age} (< 22)`};
+    if(age<=26&&b.student)return{ok:true,r:`طالب ${age} سنة`};
+    return{ok:false,r:age>26?`تجاوز 26 سنة`:`${age} سنة — ليس طالباً`};
+  }
+  if(b.type==='daughter'){
+    if(b.disabled)return{ok:true,r:'معاقة — لا حد عمري'};
+    if(b.married)return{ok:false,r:'متزوجة'};
+    if(isNaN(age))return{ok:null,r:'أدخل العمر'};
+    return age<=30?{ok:true,r:`غير متزوجة، ${age} سنة`}:{ok:false,r:`تجاوزت 30 سنة`};
+  }
+  return{ok:null,r:'—'};
+}
+function renderB(){
+  const list=document.getElementById('d_benef_list');
+  list.innerHTML='';
+  benefs.forEach(b=>{
+    const e=chkB(b);const sc=e.ok===true?'bst-ok':e.ok===false?'bst-bad':'bst-wait';const si=e.ok===true?'✅':e.ok===false?'❌':'⏳';
+    let ex='';
+    if(b.type==='son')ex=`<div class="bfl"><label>العمر (سنة)</label><input type="number" min="0" max="100" placeholder="0" value="${b.age}" oninput="updB(${b.id},'age',this.value)"/></div><div class="bfl"><label>الحالة</label><select onchange="updB(${b.id},'student',this.value==='student');updB(${b.id},'disabled',this.value==='disabled')"><option value="none" ${!b.student&&!b.disabled?'selected':''}>لا شيء</option><option value="student" ${b.student?'selected':''}>طالب</option><option value="disabled" ${b.disabled?'selected':''}>معاق</option></select></div>`;
+    else if(b.type==='daughter')ex=`<div class="bfl"><label>العمر (سنة)</label><input type="number" min="0" max="100" placeholder="0" value="${b.age}" oninput="updB(${b.id},'age',this.value)"/></div><div class="bfl"><label>الحالة</label><select onchange="updB(${b.id},'married',this.value==='married');updB(${b.id},'disabled',this.value==='disabled')"><option value="none" ${!b.married&&!b.disabled?'selected':''}>غير متزوجة</option><option value="married" ${b.married?'selected':''}>متزوجة</option><option value="disabled" ${b.disabled?'selected':''}>معاقة</option></select></div>`;
+    else if(b.type==='widow')ex=`<div class="bfl"><label>الاسم (اختياري)</label><input type="text" placeholder="—" value="${b.name}" oninput="updB(${b.id},'name',this.value)"/></div><div class="bfl"><label>الحالة الزوجية</label><select onchange="updB(${b.id},'married',this.value==='married')"><option value="none" ${!b.married?'selected':''}>غير متزوج/ة</option><option value="married" ${b.married?'selected':''}>تزوّج مجدداً</option></select></div>`;
+    else ex=`<div class="bfl"><label>الاسم (اختياري)</label><input type="text" placeholder="—" value="${b.name}" oninput="updB(${b.id},'name',this.value)"/></div><div class="bfl"><label>العمر (اختياري)</label><input type="number" min="0" placeholder="—" value="${b.age}" oninput="updB(${b.id},'age',this.value)"/></div>`;
+    list.innerHTML+=`<div class="bi"><div class="bi-hd"><div class="b-badge">${BT[b.type].i} ${BT[b.type].l}${b.name?' — '+b.name:''}</div><button class="b-rem" onclick="remB(${b.id})">✕</button></div><div class="bflds">${ex}</div><div class="bst ${sc}">${si} ${e.r}</div></div>`;
+  });
+  const ec=benefs.length>0?benefs.filter(b=>chkB(b).ok===true).length:null;
+  const s=document.getElementById('d_elig_sum');
+  if(ec!==null){s.style.display='flex';document.getElementById('d_elig_n').textContent=ec;if(ec>0){document.getElementById('d_cnt').value=ec;updDPct();}}
+  else s.style.display='none';
+}
+function calcDeath(){
+  const base=parseFloat(document.getElementById('d_pen').value);
+  if(isNaN(base)||base<=0){const i=document.getElementById('d_pen');i.style.borderColor='var(--red)';i.focus();setTimeout(()=>i.style.borderColor='',1500);return;}
+  const ec=benefs.length>0?benefs.filter(b=>chkB(b).ok===true).length:null;
+  const cnt=ec!==null&&ec>0?ec:parseInt(document.getElementById('d_cnt').value);
+  const pct=cnt===1?.6:cnt===2?.8:1;
+  const prelim=base*pct,sb=prelim/cnt,sa=Math.max(sb,230),grand=sa*cnt,mA=sb<230;
+  document.getElementById('d_r_base').textContent=fmt(base);
+  document.getElementById('d_r_cnt').textContent=cnt;
+  document.getElementById('d_r_pct').textContent=(pct*100).toFixed(0)+'٪';
+  document.getElementById('d_r_prel').textContent=fmt(prelim);
+  document.getElementById('d_r_sb').textContent=fmt(sb);
+  document.getElementById('d_r_sa').textContent=fmt(sa);
+  document.getElementById('d_r_grand').textContent=fmt(grand)+' ر.ع';
+  document.getElementById('d_nmin').classList.toggle('show',mA);
+  const ctl=cnt===1?'مستحق واحد':cnt===2?'مستحقان':cnt+' مستحقين';
+  document.getElementById('d_rs').textContent=`معاش ${fmt(base)} ر.ع • ${ctl} • ${(pct*100).toFixed(0)}٪`;
+  if(benefs.length>0){
+    document.getElementById('d_tbl_sec').style.display='block';
+    document.getElementById('d_tbl_body').innerHTML=benefs.map(b=>{
+      const e=chkB(b);const bg=e.ok===true?`<span style="background:rgba(0,102,51,.1);color:var(--green);padding:2px 7px;border-radius:7px;font-size:10px;">✅ مؤهَّل</span>`:e.ok===false?`<span style="background:rgba(200,16,46,.08);color:var(--red);padding:2px 7px;border-radius:7px;font-size:10px;">❌ لا</span>`:`<span style="color:var(--muted);font-size:10px;">⏳</span>`;
+      return`<tr style="border-bottom:1px solid rgba(221,213,192,.3)"><td style="padding:5px 7px">${BT[b.type].i} ${b.name||BT[b.type].l}</td><td style="padding:5px 7px;color:var(--muted);font-size:10px">${e.r}</td><td style="padding:5px 7px">${bg}</td></tr>`;
+    }).join('');
+  }
+  const r=document.getElementById('d_res');r.classList.add('show','pulsing');setTimeout(()=>r.classList.remove('pulsing'),4500);r.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── FAMILY ──
+function chF(d){const i=document.getElementById('f_cnt');let v=parseInt(i.value)+d;if(v<1)v=1;if(v>20)v=20;i.value=v;calcF();}
+function calcF(){
+  const n=parseInt(document.getElementById('f_cnt').value)||1;
+  const inc=parseFloat(document.getElementById('f_inc').value)||0;
+  const omani=document.getElementById('f_omani').value;
+  const res=document.getElementById('f_res').value;
+  const target=115*Math.sqrt(n);const minA=n===1?15:25;
+  document.getElementById('f_live').style.display='block';
+  document.getElementById('f_target').textContent=fmt(target);
+  document.getElementById('f_inc_s').textContent=fmt(inc);
+  ['f_nmin','f_nzero','f_noman','f_nres'].forEach(id=>document.getElementById(id).classList.remove('show'));
+  if(omani==='no'){document.getElementById('f_noman').classList.add('show');document.getElementById('f_ben_s').textContent='0.000';document.getElementById('f_ben_s').style.color='var(--red)';return;}
+  if(res==='no'){document.getElementById('f_nres').classList.add('show');document.getElementById('f_ben_s').textContent='0.000';document.getElementById('f_ben_s').style.color='var(--red)';return;}
+  let ben=target-inc;
+  if(ben<=0){document.getElementById('f_nzero').classList.add('show');document.getElementById('f_ben_s').textContent='0.000';document.getElementById('f_ben_s').style.color='var(--red)';}
+  else{if(ben<minA){ben=minA;document.getElementById('f_nmin').classList.add('show');}document.getElementById('f_ben_s').textContent=fmt(ben);document.getElementById('f_ben_s').style.color='var(--green)';}
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  updDPct();calcE();calcF();
+  document.getElementById('p_sal').addEventListener('keydown',e=>{if(e.key==='Enter')calcPension();});
+  document.getElementById('d_pen').addEventListener('keydown',e=>{if(e.key==='Enter')calcDeath();});
+});
+</script>
+</body>
+</html>
